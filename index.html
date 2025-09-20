@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran Anggota Baru - Tropis Sulawesi Cinta Alam</title>
+
+  <!-- jsPDF & html2canvas untuk Export PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+
+</head>
+<body>
+  
+		 <header class="site-header">
+		<div class="logo">
+		  <img src="https://i.imgur.com/D0fmH74.png" alt="Logo DIKSAR XII">
+		</div>
+	   </header>
+  <div class="container">
+        <div class="header">
+            <link rel="icon" type="image/png" href="https://i.imgur.com/xNCFonB.png">
+            <h1>Pendaftaran Anggota Baru</h1>
+            <div class="subtitle">Pendidikan Dasar XII</div>
+            <div class="theme">TROPIS SULAWESI CINTA ALAM</div>
+        </div>
+
+        <div class="tabs-container">
+            <div class="tabs-nav">
+                <button class="tab-btn active" data-tab="pendaftaran">📋 Pendaftaran</button>
+                <button class="tab-btn" data-tab="izin-ortu">👪 Izin Orang Tua</button>
+                <button class="tab-btn" data-tab="perlengkapan">🎒 Perlengkapan</button>
+                <button class="tab-btn" data-tab="ringkasan">📝 Ringkasan</button>
+            </div>
+
+            <div class="tab-content">
+                <!-- Tab 1: Formulir Pendaftaran -->
+                <div class="tab-panel active" id="pendaftaran">
+                    <form id="registrationForm">
+                        <div class="form-section">
+                            <h3>A. Data Pribadi</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="nama_lengkap">1. Nama Lengkap *</label>
+                                    <input type="text" id="nama_lengkap" name="nama_lengkap" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="nama_panggilan">2. Nama Panggilan *</label>
+                                    <input type="text" id="nama_panggilan" name="nama_panggilan" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tempat_lahir">3. Tempat Lahir *</label>
+                                    <input type="text" id="tempat_lahir" name="tempat_lahir" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tanggal_lahir">Tanggal Lahir *</label>
+                                    <input type="date" id="tanggal_lahir" name="tanggal_lahir" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>4. Jenis Kelamin *</label>
+                                    <div class="checkbox-group">
+                                        <input type="radio" id="laki" name="jenis_kelamin" value="Laki-laki" required>
+                                        <label for="laki">Laki-laki</label>
+                                        <input type="radio" id="perempuan" name="jenis_kelamin" value="Perempuan" required>
+                                        <label for="perempuan">Perempuan</label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="golongan_darah">8. Golongan Darah</label>
+                                    <select id="golongan_darah" name="golongan_darah">
+                                        <option value="">Pilih Golongan Darah</option>
+                                        <option value="A">A</option>
+                                        <option value="B">B</option>
+                                        <option value="AB">AB</option>
+                                        <option value="O">O</option>
+                                    </select>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="alamat">5. Alamat Lengkap *</label>
+                                    <textarea id="alamat" name="alamat" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="no_hp">6. Nomor HP / WhatsApp *</label>
+                                    <input type="tel" id="no_hp" name="no_hp" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">7. Email *</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>B. Pendidikan & Pekerjaan</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="pendidikan">1. Pendidikan Terakhir *</label>
+                                    <select id="pendidikan" name="pendidikan" required>
+                                        <option value="">Pilih Pendidikan</option>
+                                        <option value="SMP/ Sederajad">SMP/Sederajad</option>
+										<option value="SMA/SMK/MA ">SMA/SMK/MA </option>
+                                        <option value="Diploma">Diploma</option>
+                                        <option value="Sarjana">Sarjana</option>
+                                        <option value="Lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pekerjaan">2. Pekerjaan</label>
+                                    <input type="text" id="pekerjaan" name="pekerjaan" placeholder="Pelajar/Mahasiswa/dll">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>C. Pengalaman & Minat</h3>
+                            <div class="form-group full-width">
+                                <label for="pengalaman_alam">1. Pernah mengikuti kegiatan alam apa saja?</label>
+                                <textarea id="pengalaman_alam" name="pengalaman_alam" placeholder="Contoh: hiking, camping, outbound, dll"></textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="keahlian">2. Keahlian yang dimiliki (P3K, navigasi, fotografi, dll)</label>
+                                <textarea id="keahlian" name="keahlian" placeholder="Tuliskan keahlian yang Anda miliki"></textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="harapan_alasan">3. Harapan dan alasan bergabung *</label>
+                                <textarea id="harapan_alasan" name="harapan_alasan" required placeholder="Ceritakan harapan dan alasan Anda bergabung dengan komunitas ini"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>D. Persetujuan</h3>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="persetujuan" name="persetujuan" required>
+                                <label for="persetujuan">Saya menyatakan data di atas benar adanya dan bersedia mematuhi peraturan komunitas pencinta alam.</label>
+                            </div>
+                            <div class="signature-area">
+                                <p><strong>Tanda Tangan Digital</strong></p>
+                                <input type="text" name="nama_ttd" placeholder="Ketik nama lengkap sebagai tanda tangan" style="margin-top: 10px;">
+                                <p style="margin-top: 10px; font-size: 0.9rem; color: #666;">Tanggal: <span id="current-date"></span></p>
+                            </div>
+                        </div>
+                    </form>
+					<button class="btn-submit" onclick="exportTabToPDF('pendaftaran')">📄 Export PDF</button>
+                </div>
+
+                <!-- Tab 2: Surat Izin Orang Tua -->
+                <div class="tab-panel" id="izin-ortu">
+                    <div class="form-section">
+                        <h3>SURAT PERNYATAAN IZIN ORANG TUA/WALI</h3>
+                        <p style="margin-bottom: 30px; line-height: 1.6;">
+                            Kepada Yth.<br>
+                            <strong>Ketua  Tropis Sulawesi Cinta Alam</strong><br>
+                            Di Tempat
+                        </p>
+                        
+                        <p style="margin-bottom: 20px;">Saya yang bertanda tangan di bawah ini:</p>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="nama_ortu">Nama Orang Tua/Wali *</label>
+                                <input type="text" id="nama_ortu" name="nama_ortu" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tempat_lahir_ortu">Tempat Lahir *</label>
+                                <input type="text" id="tempat_lahir_ortu" name="tempat_lahir_ortu" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tanggal_lahir_ortu">Tanggal Lahir *</label>
+                                <input type="date" id="tanggal_lahir_ortu" name="tanggal_lahir_ortu" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="no_hp_ortu">Nomor HP *</label>
+                                <input type="tel" id="no_hp_ortu" name="no_hp_ortu" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="alamat_ortu">Alamat *</label>
+                                <textarea id="alamat_ortu" name="alamat_ortu" required></textarea>
+                            </div>
+                        </div>
+
+                        <p style="margin: 30px 0 20px 0;">Adalah orang tua/wali dari:</p>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="nama_calon">Nama Calon Anggota *</label>
+                                <input type="text" id="nama_calon" name="nama_calon" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tempat_lahir_calon">Tempat Lahir *</label>
+                                <input type="text" id="tempat_lahir_calon" name="tempat_lahir_calon" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tanggal_lahir_calon">Tanggal Lahir *</label>
+                                <input type="date" id="tanggal_lahir_calon" name="tanggal_lahir_calon" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="alamat_calon">Alamat *</label>
+                                <textarea id="alamat_calon" name="alamat_calon" required></textarea>
+                            </div>
+                        </div>
+
+                        <div style="margin: 30px 0; padding: 20px; background: rgba(22, 163, 74, 0.1); border-radius: 12px;">
+                            <p><strong>Dengan ini memberikan izin penuh kepada anak saya untuk mengikuti seluruh kegiatan yang diselenggarakan oleh Komunitas Tropis Sulawesi Cinta Alam, dengan ketentuan:</strong></p>
+                            <div style="margin-top: 15px;">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="izin1" name="izin1" required>
+                                    <label for="izin1">Anak saya akan mematuhi peraturan yang berlaku</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="izin2" name="izin2" required>
+                                    <label for="izin2">Saya memahami risiko kegiatan alam terbuka dan memberikan izin dengan kesadaran penuh</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="izin3" name="izin3" required>
+                                    <label for="izin3">Saya bersedia mendukung dan memberikan informasi kesehatan yang diperlukan</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p style="margin-bottom: 20px;">Demikian surat izin ini saya buat dengan sebenarnya untuk digunakan sebagaimana mestinya.</p>
+
+                        <div class="signature-area">
+                            <p><strong>Makassar, <span id="current-date-2"></span></strong></p>
+                            <p style="margin: 20px 0;"><strong>Orang Tua/Wali,</strong></p>
+                            <input type="text" name="nama_ttd_ortu" placeholder="Ketik nama lengkap sebagai tanda tangan" style="margin-top: 20px;">
+                            <p style="margin-top: 15px;"><strong>Nama Jelas:</strong></p>
+                        </div>
+                    </div>
+				<button class="btn-submit" onclick="exportTabToPDF('izin-ortu')">📄 Export PDF</button>
+                </div>
+
+                <!-- Tab 3: Daftar Perlengkapan -->
+                <div class="tab-panel" id="perlengkapan">
+                    <div class="form-section">
+                        <h3>DAFTAR PERLENGKAPAN PRIBADI</h3>
+                        <table class="equipment-table">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Perlengkapan</th>
+                                    <th>Sifat</th>
+                                    <th>Jumlah</th>
+                                    <th>Checklist (✓)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Tas ransel medium/besar (carrier backpack)</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>1</td>
+                                    <td><input type="checkbox" name="equipment1"></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Tas selempang (sling bag/waist bag)</td>
+                                    <td><span style="color: #059669;">Opsional</span></td>
+                                    <td>1</td>
+                                    <td><input type="checkbox" name="equipment2"></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Tas ransel kecil (daypack)</td>
+                                    <td><span style="color: #059669;">Opsional</span></td>
+                                    <td>1</td>
+                                    <td><input type="checkbox" name="equipment3"></td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Kantung tidur (sleeping bag)</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>1</td>
+                                    <td><input type="checkbox" name="equipment4"></td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Matras/alas tidur</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>1</td>
+                                    <td><input type="checkbox" name="equipment5"></td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>Selimut aluminium darurat (emergency blanket)</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>1</td>
+                                    <td><input type="checkbox" name="equipment6"></td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td>Pakaian trekking + pakaian cadangan lebih</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>Set</td>
+                                    <td><input type="checkbox" name="equipment7"></td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td>Jaket gunung</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>1</td>
+                                    <td><input type="checkbox" name="equipment8"></td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td>Sepatu trekking</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>1</td>
+                                    <td><input type="checkbox" name="equipment9"></td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td>Alas kaki cadangan (sandal gunung/jepit)</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>1</td>
+                                    <td><input type="checkbox" name="equipment10"></td>
+                                </tr>
+                                <tr>
+                                    <td>11</td>
+                                    <td>Kaus kaki + cadangan</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>2-3</td>
+                                    <td><input type="checkbox" name="equipment11"></td>
+                                </tr>
+                                <tr>
+                                    <td>12</td>
+                                    <td>Sarung tangan</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>1</td>
+                                    <td><input type="checkbox" name="equipment12"></td>
+                                </tr>
+                                <tr>
+                                    <td>13</td>
+                                    <td>Topi & kupluk</td>
+                                    <td><span style="color: #059669;">Opsional</span></td>
+                                    <td>1</td>
+                                    <td><input type="checkbox" name="equipment13"></td>
+                                </tr>
+                                <tr>
+                                    <td>14</td>
+                                    <td>Slayer/buff</td>
+                                    <td><span style="color: #059669;">Opsional</span></td>
+                                    <td>1</td>
+                                    <td><input type="checkbox" name="equipment14"></td>
+                                </tr>
+                                <tr>
+                                    <td>15</td>
+                                    <td>Jas hujan</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>1</td>
+                                    <td><input type="checkbox" name="equipment15"></td>
+                                </tr>
+                                <tr>
+                                    <td>16</td>
+                                    <td>Senter/Headlamp + baterai cadangan</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>1</td>
+                                    <td><input type="checkbox" name="equipment16"></td>
+                                </tr>
+                                <tr>
+                                    <td>17</td>
+                                    <td>Botol minum/tumbler (ukuran minimal 500ml)</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>1-2</td>
+                                    <td><input type="checkbox" name="equipment17"></td>
+                                </tr>
+                                <tr>
+                                    <td>18</td>
+                                    <td>Alat makan & minum pribadi</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>Set</td>
+                                    <td><input type="checkbox" name="equipment18"></td>
+                                </tr>
+                                <tr>
+                                    <td>19</td>
+                                    <td>Kantung sampah (trashbag)</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>2-3</td>
+                                    <td><input type="checkbox" name="equipment19"></td>
+                                </tr>
+                                <tr>
+                                    <td>20</td>
+                                    <td>Tisu kering/kain pembersih</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>Secukupnya</td>
+                                    <td><input type="checkbox" name="equipment20"></td>
+                                </tr>
+                                <tr>
+                                    <td>21</td>
+                                    <td>Masker & hand sanitizer</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>Secukupnya</td>
+                                    <td><input type="checkbox" name="equipment21"></td>
+                                </tr>
+                                <tr>
+                                    <td>22</td>
+                                    <td>Obat-obatan pribadi</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>Secukupnya</td>
+                                    <td><input type="checkbox" name="equipment22"></td>
+                                </tr>
+                                <tr>
+                                    <td>23</td>
+                                    <td>Makanan/minuman ringan pribadi (snack)</td>
+                                    <td><span style="color: #059669;">Opsional</span></td>
+                                    <td>Secukupnya</td>
+                                    <td><input type="checkbox" name="equipment23"></td>
+                                </tr>
+                                <tr>
+                                    <td>24</td>
+                                    <td>Alat komunikasi (HP/gadget lainnya)</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td>1</td>
+                                    <td><input type="checkbox" name="equipment24"></td>
+                                </tr>
+                                <tr>
+                                    <td>25</td>
+                                    <td>Alat dokumentasi</td>
+                                    <td><span style="color: #059669;">Opsional</span></td>
+                                    <td>1</td>
+                                    <td><input type="checkbox" name="equipment25"></td>
+                                </tr>
+                                <tr>
+                                    <td>26</td>
+                                    <td>Perlengkapan pribadi lainnya:</td>
+                                    <td><span style="color: #059669;">Opsional</span></td>
+                                    <td>-</td>
+                                    <td><input type="checkbox" name="equipment26"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="form-group">
+                            <label for="perlengkapan_tambahan">Perlengkapan Tambahan (jika ada):</label>
+                            <textarea id="perlengkapan_tambahan" name="perlengkapan_tambahan" placeholder="Tuliskan perlengkapan tambahan yang akan Anda bawa"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>DAFTAR PERLENGKAPAN KELOMPOK</h3>
+                        <table class="equipment-table">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Perlengkapan</th>
+                                    <th>Sifat</th>
+                                    <th>PIC</th>
+                                    <th>Checklist (✓)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Tenda dome</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td><input type="text" placeholder="Nama PIC" style="width: 120px; padding: 5px;"></td>
+                                    <td><input type="checkbox" name="group_equipment1"></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Kompor gas portabel + korek api</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td><input type="text" placeholder="Nama PIC" style="width: 120px; padding: 5px;"></td>
+                                    <td><input type="checkbox" name="group_equipment2"></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Nesting/Cooking Set</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td><input type="text" placeholder="Nama PIC" style="width: 120px; padding: 5px;"></td>
+                                    <td><input type="checkbox" name="group_equipment3"></td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Tabung gas atau bahan bakar sejenis</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td><input type="text" placeholder="Nama PIC" style="width: 120px; padding: 5px;"></td>
+                                    <td><input type="checkbox" name="group_equipment4"></td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Perkakas dapur</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td><input type="text" placeholder="Nama PIC" style="width: 120px; padding: 5px;"></td>
+                                    <td><input type="checkbox" name="group_equipment5"></td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>Jeriken plastik biasa/lipat (ukuran 5-10 liter)</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td><input type="text" placeholder="Nama PIC" style="width: 120px; padding: 5px;"></td>
+                                    <td><input type="checkbox" name="group_equipment6"></td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td>Flysheet</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td><input type="text" placeholder="Nama PIC" style="width: 120px; padding: 5px;"></td>
+                                    <td><input type="checkbox" name="group_equipment7"></td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td>Tali-temali (prusik/rafia/webbing)</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td><input type="text" placeholder="Nama PIC" style="width: 120px; padding: 5px;"></td>
+                                    <td><input type="checkbox" name="group_equipment8"></td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td>Pasak tenda cadangan dan sekop mini</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td><input type="text" placeholder="Nama PIC" style="width: 120px; padding: 5px;"></td>
+                                    <td><input type="checkbox" name="group_equipment9"></td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td>Kantung sampah</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td><input type="text" placeholder="Nama PIC" style="width: 120px; padding: 5px;"></td>
+                                    <td><input type="checkbox" name="group_equipment10"></td>
+                                </tr>
+                                <tr>
+                                    <td>11</td>
+                                    <td>Alat navigasi (kompas/GPS)</td>
+                                    <td><span style="color: #dc2626; font-weight: 600;">Wajib</span></td>
+                                    <td><input type="text" placeholder="Nama PIC" style="width: 120px; padding: 5px;"></td>
+                                    <td><input type="checkbox" name="group_equipment11"></td>
+                                </tr>
+                                <tr>
+                                    <td>12</td>
+                                    <td>Perlengkapan kelompok lainnya:</td>
+                                    <td><span style="color: #059669;">Opsional</span></td>
+                                    <td><input type="text" placeholder="Nama PIC" style="width: 120px; padding: 5px;"></td>
+                                    <td><input type="checkbox" name="group_equipment12"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="form-group">
+                            <label for="catatan_perlengkapan">Catatan Tambahan:</label>
+                            <textarea id="catatan_perlengkapan" name="catatan_perlengkapan" placeholder="Catatan khusus terkait perlengkapan atau koordinasi kelompok"></textarea>
+                        </div>
+                    </div>
+					<button class="btn-submit" onclick="exportTabToPDF('perlengkapan')">📄 Export PDF</button>
+                </div>
+
+                <!-- Tab 4: Ringkasan -->
+                <div class="tab-panel" id="ringkasan">
+                    <div class="form-section">
+                        <h3>🎯 RINGKASAN PENDAFTARAN</h3>
+                        <div style="background: rgba(22, 163, 74, 0.1); padding: 30px; border-radius: 15px; margin-bottom: 30px;">
+                            <h4 style="color: #16a34a; margin-bottom: 15px;">Status Kelengkapan Dokumen:</h4>
+                            <div id="document-status">
+                                <div class="status-item">
+                                    <span class="status-icon">📋</span>
+                                    <span>Formulir Pendaftaran:</span>
+                                    <span id="form-status" class="status-pending">Belum Lengkap</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-icon">👪</span>
+                                    <span>Surat Izin Orang Tua:</span>
+                                    <span id="parent-status" class="status-pending">Belum Lengkap</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-icon">🎒</span>
+                                    <span>Checklist Perlengkapan:</span>
+                                    <span id="equipment-status" class="status-pending">Belum Lengkap</span>
+                                </div>
+                            </div>
+                        </div>
+
+							<div style="background: white; padding: 30px; border-radius: 15px; border: 2px solid #e5e7eb; margin-bottom: 30px;">
+							  <h4 style="color: #16a34a; margin-bottom: 20px;">🌟 Aktivitas Utama Tropis Sulawesi Cinta Alam</h4>
+							  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+								
+								<!-- Konservasi -->
+								<div style="text-align: center; padding: 20px;">
+								  <div style="font-size: 2.5rem; margin-bottom: 10px;">🌳</div>
+								  <h5 style="color: #16a34a; margin-bottom: 10px;">Konservasi</h5>
+								  <p style="font-size: 0.9rem; color: #666;">Menjaga kelestarian hutan, satwa, dan ekosistem tropis Sulawesi</p>
+								</div>
+								
+								<!-- Mountaineering -->
+								<div style="text-align: center; padding: 20px;">
+								  <div style="font-size: 2.5rem; margin-bottom: 10px;">🏔️</div>
+								  <h5 style="color: #16a34a; margin-bottom: 10px;">Mountaineering</h5>
+								  <p style="font-size: 0.9rem; color: #666;">Pendakian gunung dan eksplorasi alam bebas secara bertanggung jawab</p>
+								</div>
+								
+								<!-- Climb -->
+								<div style="text-align: center; padding: 20px;">
+								  <div style="font-size: 2.5rem; margin-bottom: 10px;">🧗</div>
+								  <h5 style="color: #16a34a; margin-bottom: 10px;">Climb</h5>
+								  <p style="font-size: 0.9rem; color: #666;">Aktivitas panjat tebing untuk melatih fisik, teknik, dan mental</p>
+								</div>
+								
+								<!-- Caving -->
+								<div style="text-align: center; padding: 20px;">
+								  <div style="font-size: 2.5rem; margin-bottom: 10px;">🕳️</div>
+								  <h5 style="color: #16a34a; margin-bottom: 10px;">Caving</h5>
+								  <p style="font-size: 0.9rem; color: #666;">Eksplorasi gua untuk penelitian, petualangan, dan pelestarian</p>
+								</div>
+								
+							  </div>
+							</div>
+
+                        <div style="background: linear-gradient(135deg, #16a34a, #059669); color: white; padding: 30px; border-radius: 15px; margin-bottom: 30px;">
+                            <h4 style="margin-bottom: 15px;">🚀 Langkah Selanjutnya:</h4>
+                            <ol style="padding-left: 20px; line-height: 1.8;">
+                                <li>Lengkapi semua form di tab sebelumnya</li>
+                                <li>Pastikan surat izin orang tua telah diisi</li>
+                                <li>Periksa kembali daftar perlengkapan</li>
+                                <li>Klik tombol "Kirim Pendaftaran"</li>
+                                <li>Tunggu konfirmasi via WhatsApp/Email</li>
+                                <li>Bergabung di grup WhatsApp komunitas</li>
+                            </ol>
+                        </div>
+
+                        <div style="text-align: center; margin-top: 40px;">
+                            <button type="button" class="btn-submit" onclick="submitAllForms()">
+                                🌿 KIRIM PENDAFTARAN LENGKAP
+                            </button>
+                            <p style="margin-top: 15px; font-size: 0.9rem; color: #666;">
+                                Dengan mengirim pendaftaran ini, Anda setuju dengan semua ketentuan yang berlaku
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+			
+        </div>
+	
+    </div>
+
+
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0ea5e9 0%, #10b981 25%, #84cc16 50%, #eab308 75%, #f97316 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url();
+            z-index: -1;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+
+        
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(3deg) scale(1.05); }
+        }
+
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #16a34a, #059669);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(22, 163, 74, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        h1 {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 5px;
+        }
+
+        .theme {
+            color: #fbbf24;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .tabs-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            animation: slideUp 1s ease-out 0.3s both;
+            overflow: hidden;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .tabs-nav {
+            display: flex;
+            background: rgba(22, 163, 74, 0.1);
+            border-bottom: 1px solid rgba(22, 163, 74, 0.2);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 20px 10px;
+            background: none;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .tab-btn:hover {
+            background: rgba(22, 163, 74, 0.1);
+            color: #16a34a;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #16a34a, #059669);
+            color: white;
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #16a34a, #059669);
+        }
+
+        .tab-content {
+            padding: 40px;
+            min-height: 600px;
+        }
+
+		.tab-panel {
+		  display: block;        /* ubah dari display:none */
+		  visibility: hidden;    /* sembunyikan */
+		  height: 0;
+		  overflow: hidden;
+		}
+
+		.tab-panel.active {
+		  visibility: visible;
+		  height: auto;
+		}
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h3 {
+            color: #16a34a;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #16a34a;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+            transform: translateY(-2px);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group input[type="checkbox"],
+        .checkbox-group input[type="radio"] {
+            width: auto;
+            margin: 0;
+            transform: scale(1.2);
+        }
+
+        .equipment-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .equipment-table th,
+        .equipment-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .equipment-table th {
+            background: linear-gradient(135deg, #16a34a, #059669);
+            color: white;
+            font-weight: 600;
+        }
+
+        .equipment-table tr:nth-child(even) {
+            background: rgba(22, 163, 74, 0.05);
+        }
+
+        .equipment-table tr:hover {
+            background: rgba(22, 163, 74, 0.1);
+        }
+
+        .equipment-table input[type="checkbox"] {
+            transform: scale(1.2);
+            margin: 0;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #16a34a, #059669);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #15803d, #047857);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(22, 163, 74, 0.4);
+        }
+
+        .signature-area {
+            border: 2px dashed #16a34a;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            background: rgba(22, 163, 74, 0.05);
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .tab-content {
+                padding: 25px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs-nav {
+                flex-wrap: wrap;
+            }
+
+            .tab-btn {
+                flex: 1 1 50%;
+                font-size: 0.85rem;
+            }
+
+            .equipment-table {
+                font-size: 0.9rem;
+            }
+
+            .equipment-table th,
+            .equipment-table td {
+                padding: 10px;
+            }
+        }
+
+		.site-header {
+	  display: flex;
+	  justify-content: space-between; /* logo kiri, menu kanan */
+	  align-items: center;
+	  padding: 10px 30px;
+	  background: linear-gradient(90deg, #16a34a, #0ea5e9);
+	  position: sticky;
+	  top: 0;
+	  z-index: 1000;
+	}
+
+	.site-header .logo img {
+	  height: 60px;  /* ukuran logo */
+	  width: auto;
+	}
+
+	.nav-menu ul {
+	  list-style: none;
+	  display: flex;
+	  gap: 20px;
+	  margin: 0;
+	  padding: 0;
+	}
+
+	.nav-menu a {
+	  color: white;
+	  text-decoration: none;
+	  font-weight: 500;
+	}
+
+	.nav-menu a:hover {
+	  color: #facc15; /* kuning saat hover */
+	}
+
+    </style>
+
+    <script>
+// Set tanggal otomatis
+const today = new Date();
+const dateString = today.toLocaleDateString('id-ID');
+document.getElementById('current-date').textContent = dateString;
+document.getElementById('current-date-2').textContent = dateString;
+
+// Tab navigasi
+const tabBtns = document.querySelectorAll('.tab-btn');
+const tabPanels = document.querySelectorAll('.tab-panel');
+
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const targetTab = btn.dataset.tab;
+    tabBtns.forEach(b => b.classList.remove('active'));
+    tabPanels.forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(targetTab).classList.add('active');
+  });
+});
+
+// Cek kelengkapan form
+function checkFormCompleteness() {
+  const requiredFields = document.querySelectorAll('input[required], select[required], textarea[required]');
+  const formStatus = document.getElementById('form-status');
+  const parentStatus = document.getElementById('parent-status');
+  const equipmentStatus = document.getElementById('equipment-status');
+
+  let mainFormComplete = true;
+  requiredFields.forEach(field => {
+    if (!field.value && field.closest('#pendaftaran')) mainFormComplete = false;
+  });
+
+  let parentFormComplete = true;
+  requiredFields.forEach(field => {
+    if (!field.value && field.closest('#izin-ortu')) parentFormComplete = false;
+  });
+
+  const wajibEquipment = document.querySelectorAll('input[name^="equipment"]:checked');
+  const equipmentComplete = wajibEquipment.length >= 15;
+
+  formStatus.textContent = mainFormComplete ? 'Lengkap ✓' : 'Belum Lengkap';
+  formStatus.className = mainFormComplete ? 'status-complete' : 'status-pending';
+
+  parentStatus.textContent = parentFormComplete ? 'Lengkap ✓' : 'Belum Lengkap';
+  parentStatus.className = parentFormComplete ? 'status-complete' : 'status-pending';
+
+  equipmentStatus.textContent = equipmentComplete ? 'Lengkap ✓' : 'Belum Lengkap';
+  equipmentStatus.className = equipmentComplete ? 'status-complete' : 'status-pending';
+}
+document.addEventListener('input', checkFormCompleteness);
+document.addEventListener('change', checkFormCompleteness);
+
+// Submit simulasi
+function submitAllForms() {
+  const submitBtn = event.target;
+  const originalText = submitBtn.innerHTML;
+  submitBtn.innerHTML = '🌿 Mengirim Pendaftaran...';
+  submitBtn.style.background = 'linear-gradient(135deg, #059669, #047857)';
+  setTimeout(() => {
+    alert('🎉 SELAMAT! Pendaftaran Anda berhasil dikirim!');
+    submitBtn.innerHTML = originalText;
+    submitBtn.style.background = 'linear-gradient(135deg, #16a34a, #059669)';
+  }, 3000);
+}
+
+// Autofill data
+document.getElementById('nama_lengkap').addEventListener('input', function() {
+  document.getElementById('nama_calon').value = this.value;
+});
+document.getElementById('tempat_lahir').addEventListener('input', function() {
+  document.getElementById('tempat_lahir_calon').value = this.value;
+});
+document.getElementById('tanggal_lahir').addEventListener('input', function() {
+  document.getElementById('tanggal_lahir_calon').value = this.value;
+});
+document.getElementById('alamat').addEventListener('input', function() {
+  document.getElementById('alamat_calon').value = this.value;
+});
+
+// Awal cek form
+checkFormCompleteness();
+
+// Efek interaktif input
+const inputs = document.querySelectorAll('input, select, textarea');
+inputs.forEach(input => {
+  input.addEventListener('focus', function() {
+    this.parentNode.style.transform = 'scale(1.02)';
+    this.parentNode.style.transition = 'transform 0.3s ease';
+  });
+  input.addEventListener('blur', function() {
+    this.parentNode.style.transform = 'scale(1)';
+  });
+});
+
+
+
+// Export tab ke PDF (lebih tajam & teks hitam)
+async function exportTabToPDF(tabId) {
+  const { jsPDF } = window.jspdf;
+  const tabContent = document.getElementById(tabId);
+  if (!tabContent) return;
+  
+  // Simpan warna asli
+  const elements = tabContent.querySelectorAll("*");
+  const originalColors = [];
+  elements.forEach(el => {
+    originalColors.push(el.style.color);
+    el.style.color = "black"; // Paksa font hitam
+  });
+  const originalBg = tabContent.style.background;
+  tabContent.style.background = "white"; // Latar putih
+
+  // Render tab
+  const canvas = await html2canvas(tabContent, {
+    scale: 2,
+    useCORS: true,
+    backgroundColor: "#ffffff"
+  });
+
+  // Kembalikan warna asli
+  elements.forEach((el, i) => el.style.color = originalColors[i]);
+  tabContent.style.background = originalBg;
+
+  const imgData = canvas.toDataURL("image/png");
+  const pdf = new jsPDF("p", "mm", "a4");
+
+  const pageWidth = pdf.internal.pageSize.getWidth();
+  const pageHeight = pdf.internal.pageSize.getHeight();
+
+  let imgWidth = pageWidth - 20;
+  let imgHeight = (canvas.height * imgWidth) / canvas.width;
+  if (imgHeight > pageHeight - 40) {
+    imgHeight = pageHeight - 40;
+    imgWidth = (canvas.width * imgHeight) / canvas.height;
+  }
+
+  // Tambahkan logo header
+  const logoUrl ="https://i.imgur.com/D0fmH74.png";
+  const logo = new Image();
+  logo.crossOrigin = "Anonymous";
+  logo.src = logoUrl;
+  await new Promise(r => { logo.onload = r; });
+  pdf.addImage(logo, "PNG", 10, 6, 15, 15);
+
+  // Judul
+  pdf.setFontSize(14);
+  pdf.setFont("helvetica", "bold");
+  pdf.text("FORMULIR DIKSAR XII TSCA", pageWidth / 2, 15, { align: "center" });
+
+  // Tanggal
+  pdf.setFontSize(10);
+  pdf.text(`Tanggal: ${new Date().toLocaleDateString("id-ID")}`, pageWidth - 15, 15, { align: "right" });
+
+  // Konten tab
+  const x = (pageWidth - imgWidth) / 2;
+  const y = 25;
+  pdf.addImage(imgData, "PNG", x, y, imgWidth, imgHeight);
+
+  // Footer
+  pdf.setFontSize(9);
+  pdf.setTextColor(80);
+  pdf.text("Generated by Tropis Sulawesi Cinta Alam Registration System", pageWidth / 2, pageHeight - 10, { align: "center" });
+
+  pdf.save(`${tabId}.pdf`);
+}
+
+      
+    </script>
+</body>
+</html>
